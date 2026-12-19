@@ -177,6 +177,23 @@ FLARE = EngineProfile(
     # max_model_len, the effective prompt+output limit for one request.
     reports_request_context_window=True,
 )
+OMLX = EngineProfile(
+    key="omlx",
+    display_name="oMLX",
+    aliases=("o_mlx",),
+    declared_names=(("owned_by", "omlx"),),
+)
+OMARCHY_MLX = EngineProfile(
+    key="omarchy-mlx",
+    display_name="MLX Omarchy",
+    aliases=("mlx-omarchy", "mlx_omarchy"),
+    # mlx_lm.server via mlx-omarchy serve (owned_by may be mlx-omarchy or the
+    # local-studio label older shims used on lab hosts).
+    declared_names=(
+        ("owned_by", "mlx-omarchy"),
+        ("owned_by", "local-studio"),
+    ),
+)
 SPLASH = EngineProfile(
     key="splash",
     display_name="Splash",
@@ -216,6 +233,8 @@ ENGINE_PROFILES: tuple[EngineProfile, ...] = (
     TABBYAPI,
     TANDEMLLM,
     FLARE,
+    OMLX,
+    OMARCHY_MLX,
     SPLASH,
 )
 

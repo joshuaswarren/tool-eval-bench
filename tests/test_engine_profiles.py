@@ -102,6 +102,8 @@ _FACTS = {
     "tabbyapi": (False, False, None, False),
     "tandemllm": (False, False, None, False),
     "flare": (True, False, None, True),
+    "omlx": (False, False, None, False),
+    "omarchy-mlx": (False, False, None, False),
     "splash": (True, True, None, True),
 }
 

@@ -155,6 +155,9 @@ def test_metrics_namespace_identity(text: str, expected: tuple[str, str] | None)
         ("owned_by", "tandemllm", ("tandemllm", "TandemLLM")),
         ("owned_by", "TensorFold 1.2", ("tensorfold", "TensorFold")),
         ("owned_by", "splash", ("splash", "Splash")),
+        ("owned_by", "omlx", ("omlx", "oMLX")),
+        ("owned_by", "mlx-omarchy", ("omarchy-mlx", "MLX Omarchy")),
+        ("owned_by", "local-studio", ("omarchy-mlx", "MLX Omarchy")),
         ("owned_by", "vllm", None),
         ("owned_by", "strata", None),
         ("server", "llama.cpp", ("llamacpp", "llama.cpp")),
@@ -807,6 +810,8 @@ _BACKEND_CHOICES = [
     "tabbyapi",
     "tandemllm",
     "flare",
+    "omlx",
+    "omarchy-mlx",
     "splash",
     "unknown",
 ]
@@ -820,6 +825,9 @@ def test_supported_backend_labels() -> None:
         "llama.cpp",
         "llama_cpp",
         "hyperflare",
+        "o_mlx",
+        "mlx-omarchy",
+        "mlx_omarchy",
     }
 
 
@@ -839,5 +847,5 @@ def test_unsupported_backend_message() -> None:
     assert str(excinfo.value) == (
         "Unsupported backend: Bogus. "
         "Supported: vllm, litellm, llamacpp, sglang, gemini, openai, anthropic, "
-        "ninfer, tensorfold, halogen, strata, tabbyapi, tandemllm, flare, splash, unknown"
+        "ninfer, tensorfold, halogen, strata, tabbyapi, tandemllm, flare, omlx, omarchy-mlx, splash, unknown"
     )
